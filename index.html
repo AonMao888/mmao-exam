@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Papers Portal — MMao Learning Technology Centre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'primary-hover': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E40AF',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'badge-computing': '#EFF6FF',
+        'on-badge-computing': '#1D4ED8',
+        'badge-math': '#EEF2FF',
+        'on-badge-math': '#4338CA',
+        'badge-ict': '#F0FDFA',
+        'on-badge-ict': '#0F766E',
+        'badge-science': '#FEF3C7',
+        'on-badge-science': '#92400E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-base sm:px-gutter-xl lg:px-page-margin py-gutter-base flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-base">
+        <!-- Brand / School Identity -->
+        <a href="#top" class="inline-flex items-center gap-gutter-md rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0 text-primary" aria-hidden="true">
+            <img src="logo.png" alt="Logo">
+        </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">
+              MMao Learning Technology Centre
+            </span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              Exam Papers Portal
+            </span>
+          </div>
+        </a>
+
+        <!-- Compact Search Input -->
+        <form id="portal-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full sm:w-72 lg:w-80" onsubmit="return false;">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="paper-search-input" type="search" aria-label="Search exam papers by title, subject, or paper code" placeholder="Search papers or codes..." class="w-full pl-9 pr-3 py-2 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface-card focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change">
+        </form>
+      </div>
+    </header>
+
+    <!-- Sub-header Filter Bar -->
+    <section aria-label="Filter exam papers" class="bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-base sm:px-gutter-xl lg:px-page-margin py-gutter-base flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Subject and term filters">
+          <button type="button" data-filter-group="subject" data-filter-value="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+
+          <button type="button" data-filter-group="subject" data-filter-value="Computing" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-card text-on-surface-muted border border-outline hover:border-outline-strong hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Computing</span>
+          </button>
+
+          <button type="button" data-filter-group="subject" data-filter-value="Coding" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-card text-on-surface-muted border border-outline hover:border-outline-strong hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Coding</span>
+          </button>
+
+          <button type="button" data-filter-group="subject" data-filter-value="ICT" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-card text-on-surface-muted border border-outline hover:border-outline-strong hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">ICT</span>
+          </button>
+
+          <span class="hidden sm:inline-block h-5 w-px bg-outline mx-1" aria-hidden="true"></span>
+
+          <button type="button" data-filter-group="term" data-filter-value="Final" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-card text-on-surface-muted border border-outline hover:border-outline-strong hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Final</span>
+          </button>
+        </div>
+
+        <!-- Result Counter -->
+        <p id="result-counter" class="font-body text-body-sm text-on-surface-muted tabular-nums shrink-0" aria-live="polite" data-design-text-token="body-sm">
+          Showing 12 of 12 papers
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content Area: Responsive Exam Paper Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-base sm:px-gutter-xl lg:px-page-margin py-section">
+      <div id="papers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-gutter-lg lg:gap-gutter-xl items-stretch">
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject="Coding" data-term="Term 1" data-code="HTML-Pre-1" data-title="HTML Exam Pretest Paper 1" data-year="2026" data-duration="15 mins" data-format="Website" class="paper-card h-full flex flex-col justify-between bg-surface-card border border-outline rounded-lg p-gutter-xl hover:border-outline-strong hover:shadow-md transition-all duration-state-change ease-state-change">
+          <div>
+            <header class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-computing text-on-badge-computing font-label text-label-sm" data-design-text-token="label-sm">Coding</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Dec · 2026</span>
+            </header>
+            <h2 class="font-title text-title-md text-on-surface line-clamp-2 text-balance mb-2.5" data-design-text-token="title-md">
+              HTML Exam Pretest Paper 1
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-muted flex flex-wrap items-center gap-x-2 gap-y-1 mb-5" data-design-text-token="body-sm">
+              <span>15 mins</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm bg-surface-subtle text-on-surface px-1.5 py-0.5 rounded-sm" data-design-text-token="code-sm">Website</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm text-on-surface-muted" data-design-text-token="code-sm">HTML-Pre-1</span>
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-outline flex items-center justify-between gap-2">
+            <a href="HTML_Test1.html" target="_blank" class="open-paper-link whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Open Paper</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" class="preview-paper-btn whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Preview</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject="Coding" data-term="Term 2" data-code="HTML-Pre-2" data-title="HTML Exam Pretest Paper 2" data-year="2026" data-duration="15 mins" data-format="Website" class="paper-card h-full flex flex-col justify-between bg-surface-card border border-outline rounded-lg p-gutter-xl hover:border-outline-strong hover:shadow-md transition-all duration-state-change ease-state-change">
+          <div>
+            <header class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-computing text-on-badge-computing font-label text-label-sm" data-design-text-token="label-sm">Coding</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Dec · 2026</span>
+            </header>
+            <h2 class="font-title text-title-md text-on-surface line-clamp-2 text-balance mb-2.5" data-design-text-token="title-md">
+              HTML Exam Pretest Paper 2
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-muted flex flex-wrap items-center gap-x-2 gap-y-1 mb-5" data-design-text-token="body-sm">
+              <span>15 mins</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm bg-surface-subtle text-on-surface px-1.5 py-0.5 rounded-sm" data-design-text-token="code-sm">Website</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm text-on-surface-muted" data-design-text-token="code-sm">HTML-Pre-2</span>
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-outline flex items-center justify-between gap-2">
+            <a href="HTML_Test2.html" target="_blank" class="open-paper-link whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Open Paper</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" class="preview-paper-btn whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Preview</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject="Coding" data-term="Term 3" data-code="CSS-Pre-1" data-title="CSS Exam Pretest Paper 1" data-year="2026" data-duration="15 mins" data-format="Website" class="paper-card h-full flex flex-col justify-between bg-surface-card border border-outline rounded-lg p-gutter-xl hover:border-outline-strong hover:shadow-md transition-all duration-state-change ease-state-change">
+          <div>
+            <header class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-computing text-on-badge-computing font-label text-label-sm" data-design-text-token="label-sm">Coding</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Dec · 2026</span>
+            </header>
+            <h2 class="font-title text-title-md text-on-surface line-clamp-2 text-balance mb-2.5" data-design-text-token="title-md">
+              CSS Exam Pretest Paper 1
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-muted flex flex-wrap items-center gap-x-2 gap-y-1 mb-5" data-design-text-token="body-sm">
+              <span>15 mins</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm bg-surface-subtle text-on-surface px-1.5 py-0.5 rounded-sm" data-design-text-token="code-sm">Website</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm text-on-surface-muted" data-design-text-token="code-sm">CSS-Pre-1</span>
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-outline flex items-center justify-between gap-2">
+            <a href="CSS_Test1.html" target="_blank" class="open-paper-link whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Open Paper</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" class="preview-paper-btn whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Preview</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject="Coding" data-term="Term 4" data-code="CSS-Pre-2" data-title="CSS Exam Pretest Paper 2" data-year="2026" data-duration="15 mins" data-format="Website" class="paper-card h-full flex flex-col justify-between bg-surface-card border border-outline rounded-lg p-gutter-xl hover:border-outline-strong hover:shadow-md transition-all duration-state-change ease-state-change">
+          <div>
+            <header class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-computing text-on-badge-computing font-label text-label-sm" data-design-text-token="label-sm">Coding</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Dec · 2026</span>
+            </header>
+            <h2 class="font-title text-title-md text-on-surface line-clamp-2 text-balance mb-2.5" data-design-text-token="title-md">
+              CSS Exam Pretest Paper 2
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-muted flex flex-wrap items-center gap-x-2 gap-y-1 mb-5" data-design-text-token="body-sm">
+              <span>15 mins</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm bg-surface-subtle text-on-surface px-1.5 py-0.5 rounded-sm" data-design-text-token="code-sm">Website</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-code text-code-sm text-on-surface-muted" data-design-text-token="code-sm">CSS-Pre-2</span>
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-outline flex items-center justify-between gap-2">
+            <a href="CSS_Test2.html" target="_blank" class="open-paper-link whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Open Paper</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" class="preview-paper-btn whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Preview</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Empty Search / Filter State -->
+      <div id="empty-state" hidden class="bg-surface-card border border-outline rounded-lg p-section text-center max-w-md mx-auto my-section">
+        <span class="material-symbols-outlined text-[32px] text-on-surface-muted mb-3" aria-hidden="true">find_in_page</span>
+        <h2 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">No matching exam papers</h2>
+        <p class="font-body text-body-md text-on-surface-muted mb-5 text-pretty" data-design-text-token="body-md">
+          Try clearing your search query or selecting a different subject or term filter.
+        </p>
+        <button id="reset-filters-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Reset Filters</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Preview Modal Overlay -->
+    <div id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-base bg-on-surface/40">
+      <div class="w-full max-w-lg bg-surface-card border border-outline rounded-lg shadow-xl p-gutter-xl">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-outline">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span id="preview-subject" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-computing text-on-badge-computing font-label text-label-sm" data-design-text-token="label-sm">Computing</span>
+              <span id="preview-term" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">2025 · Term 1</span>
+            </div>
+            <h2 id="preview-modal-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Exam Paper Preview
+            </h2>
+          </div>
+          <button id="close-preview-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close preview" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="py-5 space-y-4">
+          <div class="flex flex-wrap items-center gap-3 text-body-sm text-on-surface-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              <span id="preview-duration">2 hrs</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span id="preview-format" class="font-code text-code-sm bg-surface-subtle text-on-surface px-1.5 py-0.5 rounded-sm">PDF</span>
+            <span aria-hidden="true">·</span>
+            <span id="preview-code" class="font-code text-code-sm text-on-surface-muted">COMP-201</span>
+          </div>
+
+          <div class="bg-surface border border-outline rounded p-gutter-base space-y-2">
+            <p class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Instructions to Candidates</p>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Answer all questions in Section A and any two questions from Section B. Non-programmable scientific calculators are permitted where indicated.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-outline flex items-center justify-end gap-3">
+          <button id="cancel-preview-btn" type="button" class="inline-flex items-center justify-center px-3.5 py-2 rounded border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeSubject = 'all';
+      var activeTerm = 'all';
+      var searchQuery = '';
+
+      var pills = document.querySelectorAll('.filter-pill');
+      var cards = document.querySelectorAll('.paper-card');
+      var counter = document.getElementById('result-counter');
+      var emptyState = document.getElementById('empty-state');
+      var searchInput = document.getElementById('paper-search-input');
+      var resetBtn = document.getElementById('reset-filters-btn');
+
+      var modal = document.getElementById('preview-modal');
+      var closePreviewBtn = document.getElementById('close-preview-btn');
+      var cancelPreviewBtn = document.getElementById('cancel-preview-btn');
+      var previewTitle = document.getElementById('preview-modal-title');
+      var previewSubject = document.getElementById('preview-subject');
+      var previewTerm = document.getElementById('preview-term');
+      var previewDuration = document.getElementById('preview-duration');
+      var previewFormat = document.getElementById('preview-format');
+      var previewCode = document.getElementById('preview-code');
+
+      var activePillClasses = ['bg-primary', 'text-on-primary', 'border-primary'];
+      var inactivePillClasses = ['bg-surface-card', 'text-on-surface-muted', 'border-outline', 'hover:border-outline-strong', 'hover:text-on-surface'];
+
+      function setPillActive(pill, isActive) {
+        pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) {
+          inactivePillClasses.forEach(function (c) { pill.classList.remove(c); });
+          activePillClasses.forEach(function (c) { pill.classList.add(c); });
+        } else {
+          activePillClasses.forEach(function (c) { pill.classList.remove(c); });
+          inactivePillClasses.forEach(function (c) { pill.classList.add(c); });
+        }
+      }
+
+      function applyFilters() {
+        var visibleCount = 0;
+        var q = searchQuery.trim().toLowerCase();
+
+        cards.forEach(function (card) {
+          var subject = card.getAttribute('data-subject') || '';
+          var term = card.getAttribute('data-term') || '';
+          var title = (card.getAttribute('data-title') || '').toLowerCase();
+          var code = (card.getAttribute('data-code') || '').toLowerCase();
+
+          var matchSubject = activeSubject === 'all' || subject === activeSubject;
+          var matchTerm = activeTerm === 'all' || term === activeTerm;
+          var matchSearch = !q || title.indexOf(q) !== -1 || code.indexOf(q) !== -1 || subject.toLowerCase().indexOf(q) !== -1;
+
+          var show = matchSubject && matchTerm && matchSearch;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        counter.textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' papers';
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var group = pill.getAttribute('data-filter-group');
+          var val = pill.getAttribute('data-filter-value');
+
+          if (group === 'subject') {
+            if (val === 'all') {
+              activeSubject = 'all';
+              activeTerm = 'all';
+            } else {
+              activeSubject = (activeSubject === val) ? 'all' : val;
+            }
+          } else if (group === 'term') {
+            activeTerm = (activeTerm === val) ? 'all' : val;
+          }
+
+          pills.forEach(function (p) {
+            var pGroup = p.getAttribute('data-filter-group');
+            var pVal = p.getAttribute('data-filter-value');
+            if (pGroup === 'subject' && pVal === 'all') {
+              setPillActive(p, activeSubject === 'all' && activeTerm === 'all');
+            } else if (pGroup === 'subject') {
+              setPillActive(p, activeSubject === pVal);
+            } else if (pGroup === 'term') {
+              setPillActive(p, activeTerm === pVal);
+            }
+          });
+
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        activeSubject = 'all';
+        activeTerm = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        pills.forEach(function (p) {
+          var isAll = p.getAttribute('data-filter-value') === 'all';
+          setPillActive(p, isAll);
+        });
+        applyFilters();
+      });
+
+      document.querySelectorAll('.preview-paper-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.paper-card');
+          if (!card) return;
+          var subject = card.getAttribute('data-subject');
+          var term = card.getAttribute('data-term');
+          var year = card.getAttribute('data-year');
+          var code = card.getAttribute('data-code');
+
+          previewTitle.textContent = card.getAttribute('data-title');
+          previewSubject.textContent = subject;
+          previewTerm.textContent = year + ' · ' + term;
+          previewDuration.textContent = card.getAttribute('data-duration');
+          previewFormat.textContent = card.getAttribute('data-format');
+          previewCode.textContent = code;
+
+          previewSubject.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ';
+          if (subject === 'Computing') {
+            previewSubject.className += 'bg-badge-computing text-on-badge-computing';
+          } else if (subject === 'Mathematics') {
+            previewSubject.className += 'bg-badge-math text-on-badge-math';
+          } else {
+            previewSubject.className += 'bg-badge-ict text-on-badge-ict';
+          }
+
+          modal.hidden = false;
+          closePreviewBtn.focus();
+        });
+      });
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      closePreviewBtn.addEventListener('click', closeModal);
+      cancelPreviewBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>
