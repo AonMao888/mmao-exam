@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Exam Pretest(1)</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        body {
+            background: #eee;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .box {
+            background: #fff;
+            width: 96%;
+            max-width: 591px;
+            margin: 19px auto;
+            border-radius: 16px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border: 1px solid rgba(128, 128, 128, 0.273);
+        }
+
+        .box .logo {
+            display: flex;
+            align-items: center;
+            margin: 5px;
+        }
+
+        .box .logo img {
+            width: 39px;
+            height: 39px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 9px;
+            user-select: none;
+            border: 1px solid #eee;
+        }
+
+        .box .logo h2 {
+            margin: 2px;
+            font-size: 16px;
+            color: royalblue;
+        }
+
+        .headtitle {
+            color: royalblue;
+            margin: 5px;
+            font-size: 19px;
+            align-self: center;
+            flex: 1;
+            text-align: center;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .header p {
+            margin: 2px 5px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .inpbox {
+            border: 1px solid #eee;
+            margin: 4px auto;
+            border-radius: 7px;
+            display: flex;
+            flex-direction: column;
+            border-left: 3px solid royalblue;
+            padding: 5px 0;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .inpbox span {
+            position: absolute;
+            color: #fff;
+            background: royalblue;
+            bottom: 0;
+            right: 0;
+            font-size: 12.9px;
+            padding: 4px 8px;
+            border-top-left-radius: 8px;
+        }
+
+        .inpbox p {
+            margin: 5px 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .inpbox input[type="text"] {
+            flex: 1;
+            background: #fff;
+            color: #333;
+            font-size: 15px;
+            padding: 6px;
+            border: 1px solid #eee;
+            outline: none;
+            border-radius: 5px;
+            margin: 2px 6px;
+        }
+
+        .inpbox input::placeholder {
+            color: #ddd;
+        }
+
+        .inpbox input[type="text"]:focus {
+            border-color: royalblue;
+            outline: 1px solid royalblue;
+        }
+
+        .inpbox label {
+            margin: 2px 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .box hr {
+            margin: 4px auto;
+            width: 99%;
+            border: none;
+            border-top: 1px dashed #ddd;
+        }
+
+        .submit {
+            background: royalblue;
+            color: #fff;
+            flex: 1;
+            outline: none;
+            border: none;
+            padding: 10px 0;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 3px;
+        }
+
+        /* Loading Overlay Styles */
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .spinner {
+            width: 45px;
+            height: 45px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid royalblue;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            color: #fff;
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success screen when already answered */
+        .success-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            margin: 100px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .success-screen h2 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .retry-btn {
+            background: royalblue;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Submitting exam, please wait...</div>
+    </div>
+
+    <div id="main-container" class="box formbox">
+        <div class="logo">
+            <img class="logo" src="logo.png" alt="">
+            <h2>MMao Learning</h2>
+        </div>
+        <h1 class="headtitle">HTML Exam Pretest(Paper 1)</h1>
+        <div class="header">
+            <p>Allowance time: <b>15 minutes</b></p>
+            <p>Total mark: <b>25 marks</b></p>
+        </div>
+        <div class="inpbox">
+            <p>Enter your name</p>
+            <input id="studentName" type="text" placeholder="Enter your name...">
+        </div>
+        <div class="inpbox">
+            <p>Student ID</p>
+            <input id="studentID" type="text" placeholder="ID...">
+        </div>
+        <hr>
+        
+        <!-- MCQ Questions (1-5) -->
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>1. Which element defines the title shown in the browser tab?</p>
+            <label><input type="radio" name="q1" value="a">&lt;head&gt;</label>
+            <label><input type="radio" name="q1" value="b">&lt;meta&gt;</label>
+            <label><input type="radio" name="q1" value="c">&lt;title&gt;</label>
+            <label><input type="radio" name="q1" value="d">&lt;header&gt;</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>2. Which tag creates the largest heading?</p>
+            <label><input type="radio" name="q2" value="a">&lt;head&gt;</label>
+            <label><input type="radio" name="q2" value="b">&lt;h1&gt;</label>
+            <label><input type="radio" name="q2" value="c">&lt;large&gt;</label>
+            <label><input type="radio" name="q2" value="d">&lt;big&gt;</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>3. Which attribute of <b>&lt;a&gt;</b> specifies the destination URL?</p>
+            <label><input type="radio" name="q3" value="a">src</label>
+            <label><input type="radio" name="q3" value="b">link</label>
+            <label><input type="radio" name="q3" value="c">href</label>
+            <label><input type="radio" name="q3" value="d">url</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>4. Which markup correctly embeds an image?</p>
+            <label><input type="radio" name="q4" value="a">&lt;img src="pic.jpg" alt="Picture"&gt;</label>
+            <label><input type="radio" name="q4" value="b">&lt;image src="pic.jpg"&gt;</label>
+            <label><input type="radio" name="q4" value="c">&lt;img href="pic.jpg"&gt;</label>
+            <label><input type="radio" name="q4" value="d">&lt;pic src="pic.jpg"&gt;</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>5. Which tag creates an unordered (bulleted) list?</p>
+            <label><input type="radio" name="q5" value="a">&lt;ol&gt;</label>
+            <label><input type="radio" name="q5" value="b">&lt;bl&gt;</label>
+            <label><input type="radio" name="q5" value="c">&lt;ul&gt;</label>
+            <label><input type="radio" name="q5" value="d">&lt;dl&gt;</label>
+        </div>
+
+        <hr>
+        <!-- True / False Questions (6-10) -> 5 questions x 1 mark = 5 marks -->
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>6. Every &lt;li&gt; inside an &lt;ol&gt; list is automatically numbered by the browser.</p>
+            <label><input type="radio" name="q6" value="a">True</label>
+            <label><input type="radio" name="q6" value="b">False</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>7. The &lt;th&gt; tag represents a header cell in an HTML table.</p>
+            <label><input type="radio" name="q7" value="a">True</label>
+            <label><input type="radio" name="q7" value="b">False</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>8. The <b>src</b> attribute is used on &lt;a&gt; tags to specify the target URL.</p>
+            <label><input type="radio" name="q8" value="a">True</label>
+            <label><input type="radio" name="q8" value="b">False</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>9. The &lt;video&gt; element requires JavaScript to display playback controls.</p>
+            <label><input type="radio" name="q9" value="a">True</label>
+            <label><input type="radio" name="q9" value="b">False</label>
+        </div>
+        <div class="inpbox">
+            <span>1 mark</span>
+            <p>10. The &lt;select&gt; element creates a drop-down list containing &lt;option&gt; elements.</p>
+            <label><input type="radio" name="q10" value="a">True</label>
+            <label><input type="radio" name="q10" value="b">False</label>
+        </div>
+
+        <hr>
+        <!-- Fill in the Blanks (11-15) -> 5 questions x 2 marks = 10 marks -->
+        <div class="inpbox">
+            <span>2 marks</span>
+            <p>11. The paragraph of text is defined using the ________ tag.</p>
+            <input id="q11" type="text" maxlength="36" placeholder="Enter code">
+        </div>
+        <div class="inpbox">
+            <span>2 marks</span>
+            <p>12. Each individual item inside a &lt;ul&gt; or &lt;ol&gt; list uses the ________ tag.</p>
+            <input id="q12" type="text" maxlength="36" placeholder="Enter code">
+        </div>
+        <div class="inpbox">
+            <span>2 marks</span>
+            <p>13. To create a single-line password field that masks typed characters, use <b>&lt;input type="________"&gt;</b>.</p>
+            <input id="q13" type="text" maxlength="36" placeholder="Enter code">
+        </div>
+        <div class="inpbox">
+            <span>2 marks</span>
+            <p>14. The closing tag for paragraph is ________.</p>
+            <input id="q14" type="text" maxlength="36" placeholder="Enter code">
+        </div>
+        <div class="inpbox">
+            <span>2 marks</span>
+            <p>15. To open a linked page in a new browser tab, set target="________".</p>
+            <input id="q15" type="text" maxlength="36" placeholder="Enter code">
+        </div>
+
+        <hr>
+        <button class="submit" onclick="submitExam()">Submit exam paper</button>
+    </div>
+
+    <script>
+        function checkstatus() {
+            let status = localStorage.getItem('css_status');
+            if (status === 'answered') {
+                showSuccessScreen();
+            }
+        }
+
+        function showSuccessScreen() {
+            document.body.innerHTML = `
+                <div class="success-screen">
+                    <h2>Success posted</h2>
+                    <p>Your HTML exam pretest paper 1 has already been submitted.</p>
+                    <button class="retry-btn" onclick="retryExam()">Retry / Retake Exam</button>
+                </div>
+            `;
+        }
+
+        function retryExam() {
+            localStorage.removeItem('css_status');
+            location.reload();
+        }
+
+        window.onload = function() {
+            checkstatus();
+        };
+
+        function submitExam() {
+            const name = document.getElementById('studentName').value.trim();
+            const studentID = document.getElementById('studentID').value.trim();
+            
+            const q1Selected = document.querySelector('input[name="q1"]:checked');
+            const q2Selected = document.querySelector('input[name="q2"]:checked');
+            const q3Selected = document.querySelector('input[name="q3"]:checked');
+            const q4Selected = document.querySelector('input[name="q4"]:checked');
+            const q5Selected = document.querySelector('input[name="q5"]:checked');
+            const q6Selected = document.querySelector('input[name="q6"]:checked');
+            const q7Selected = document.querySelector('input[name="q7"]:checked');
+            const q8Selected = document.querySelector('input[name="q8"]:checked');
+            const q9Selected = document.querySelector('input[name="q9"]:checked');
+            const q10Selected = document.querySelector('input[name="q10"]:checked');
+
+            const q11Answer = document.getElementById('q11').value.trim().toLowerCase();
+            const q12Answer = document.getElementById('q12').value.trim().toLowerCase();
+            const q13Answer = document.getElementById('q13').value.trim().toLowerCase();
+            const q14Answer = document.getElementById('q14').value.trim().toLowerCase();
+            const q15Answer = document.getElementById('q15').value.trim().toLowerCase();
+
+            if (!name) {
+                window.alert("Please enter student name!");
+                return;
+            }
+            if (!studentID) {
+                window.alert("Please enter student ID!");
+                return;
+            }
+
+            let score = 0;
+            let q1Ans = q1Selected ? q1Selected.value : "None";
+            let q2Ans = q2Selected ? q2Selected.value : "None";
+            let q3Ans = q3Selected ? q3Selected.value : "None";
+            let q4Ans = q4Selected ? q4Selected.value : "None";
+            let q5Ans = q5Selected ? q5Selected.value : "None";
+            let q6Ans = q6Selected ? q6Selected.value : "None";
+            let q7Ans = q7Selected ? q7Selected.value : "None";
+            let q8Ans = q8Selected ? q8Selected.value : "None";
+            let q9Ans = q9Selected ? q9Selected.value : "None";
+            let q10Ans = q10Selected ? q10Selected.value : "None";
+
+            // Answer Checking Logic
+            if (q1Ans === "c") score += 1;
+            if (q2Ans === "b") score += 1;
+            if (q3Ans === "c") score += 1;
+            if (q4Ans === "a") score += 1;
+            if (q5Ans === "a") score += 1;
+
+            if (q6Ans === "a") score += 1;
+            if (q7Ans === "a") score += 1;
+            if (q8Ans === "b") score += 1;
+            if (q9Ans === "b") score += 1;
+            if (q10Ans === "a") score += 1;
+
+            if (q11Answer.includes('p')) score += 2;
+            if (q12Answer.includes('li')) score += 2;
+            if (q13Answer.includes('password')) score += 2;
+            if (q14Answer.includes('/p')) score += 2;
+            if (q15Answer.includes('_blank')) score += 2;
+
+            const examResult = {
+                n: name ? name : '',
+                id: studentID ? studentID : '',
+                sc: score,
+                exam: 'HTML Pretest-1',
+                answer: [q1Ans,q2Ans,q3Ans,q4Ans,q5Ans,q6Ans,q7Ans,q8Ans,q9Ans,q10Ans,q11Answer,q12Answer,q13Answer,q14Answer,q15Answer]
+            };
+
+            // Show Loading Spinner Popup
+            document.getElementById('loading-overlay').style.display = 'flex';
+
+            // Google Sheets API လင့်ခ်သို့ ဒေတာပို့ခြင်း
+            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPlvNGl3wi7tEhVBIi69uZ5Cv1bl6DQAZk6snVWXI6bxT8PzOIQ91x3GPrnitx6Gmm/exec";
+            
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(examResult)
+            })
+            .then(response => {
+                document.getElementById('loading-overlay').style.display = 'none';
+                localStorage.setItem('css_status', 'answered');
+                alert("Success posted");
+                showSuccessScreen();
+            })
+            .catch(error => {
+                console.error("Error!", error);
+                document.getElementById('loading-overlay').style.display = 'none';
+                localStorage.setItem('css_status', 'answered');
+                alert("Success posted");
+                showSuccessScreen();
+            });
+        }
+    </script>
+</body>
+
+</html>
